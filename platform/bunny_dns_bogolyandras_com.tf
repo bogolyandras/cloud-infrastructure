@@ -29,3 +29,39 @@ resource "bunnynet_dns_record" "bogolyandras_com_www" {
   type  = "CNAME"
   value = module.bogolyandras_com.cdn_hostname
 }
+
+resource "bunnynet_dns_record" "bogolyandras_com_mx_1" {
+  zone = bunnynet_dns_zone.bogolyandras_com.id
+
+  name     = ""
+  type     = "MX"
+  value    = "eu1-smtp.messagingengine.com"
+  priority = 10
+}
+
+resource "bunnynet_dns_record" "bogolyandras_com_mx_2" {
+  zone = bunnynet_dns_zone.bogolyandras_com.id
+
+  name     = ""
+  type     = "MX"
+  value    = "eu2-smtp.messagingengine.com"
+  priority = 20
+}
+
+resource "bunnynet_dns_record" "bogolyandras_com_dkim" {
+  for_each = toset(["fm1", "fm2", "fm3"])
+
+  zone = bunnynet_dns_zone.bogolyandras_com.id
+
+  name  = "${each.key}._domainkey"
+  type  = "CNAME"
+  value = "${each.key}.bogolyandras.com.dkim.fmhosted.com"
+}
+
+resource "bunnynet_dns_record" "bogolyandras_com_spf" {
+  zone = bunnynet_dns_zone.bogolyandras_com.id
+
+  name  = ""
+  type  = "TXT"
+  value = "v=spf1 include:spf.messagingengine.com ?all"
+}
