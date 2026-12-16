@@ -60,3 +60,32 @@ resource "github_repository_dependabot_security_updates" "personal_website_astro
 
   depends_on = [github_repository_vulnerability_alerts.personal_website_astro]
 }
+
+resource "github_repository" "kapu_idp_go" {
+  name        = "kapu-idp-go"
+  description = "Minimal identity provider and authentication module written in Go"
+  visibility  = "public"
+
+  has_issues   = true
+  has_projects = false
+  has_wiki     = false
+
+  delete_branch_on_merge = true
+
+  archive_on_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "kapu_idp_go" {
+  repository = github_repository.kapu_idp_go.name
+  enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "kapu_idp_go" {
+  repository = github_repository.kapu_idp_go.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.kapu_idp_go]
+}
