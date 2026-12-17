@@ -21,3 +21,19 @@ resource "bunnynet_dns_record" "cestlavie_ovh_int_wildcard" {
   type  = "A"
   value = "192.168.5.3"
 }
+
+resource "bunnynet_dns_record" "cestlavie_ovh_apex" {
+  zone = bunnynet_dns_zone.cestlavie_ovh.id
+
+  name  = ""
+  type  = "A"
+  value = "152.53.32.37"
+}
+
+resource "bunnynet_dns_record" "cestlavie_ovh_wildcard" {
+  zone = bunnynet_dns_zone.cestlavie_ovh.id
+
+  name  = "*"
+  type  = "A"
+  value = "152.53.32.37"
+}
