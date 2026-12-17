@@ -89,3 +89,32 @@ resource "github_repository_dependabot_security_updates" "kapu_idp_go" {
 
   depends_on = [github_repository_vulnerability_alerts.kapu_idp_go]
 }
+
+resource "github_repository" "terraform_provider_kapu" {
+  name        = "terraform-provider-kapu"
+  description = "Terraform and OpenTofu provider for kapu"
+  visibility  = "public"
+
+  has_issues   = true
+  has_projects = false
+  has_wiki     = false
+
+  delete_branch_on_merge = true
+
+  archive_on_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "terraform_provider_kapu" {
+  repository = github_repository.terraform_provider_kapu.name
+  enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "terraform_provider_kapu" {
+  repository = github_repository.terraform_provider_kapu.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.terraform_provider_kapu]
+}
