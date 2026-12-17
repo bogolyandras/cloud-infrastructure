@@ -13,3 +13,11 @@ resource "bunnynet_dns_record" "cestlavie_ovh_caa" {
   value = "letsencrypt.org"
   tag   = "issue"
 }
+
+resource "bunnynet_dns_record" "cestlavie_ovh_int_wildcard" {
+  zone = bunnynet_dns_zone.cestlavie_ovh.id
+
+  name  = "*.int"
+  type  = "A"
+  value = "192.168.5.3"
+}
