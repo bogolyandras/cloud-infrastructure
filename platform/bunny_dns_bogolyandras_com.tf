@@ -65,3 +65,11 @@ resource "bunnynet_dns_record" "bogolyandras_com_spf" {
   type  = "TXT"
   value = "v=spf1 include:spf.messagingengine.com ?all"
 }
+
+resource "bunnynet_dns_record" "bogolyandras_com_auth_admin" {
+  zone = bunnynet_dns_zone.bogolyandras_com.id
+
+  name  = "auth-admin"
+  type  = "CNAME"
+  value = module.auth_admin_bogolyandras_com.cdn_hostname
+}

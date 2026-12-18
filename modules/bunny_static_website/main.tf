@@ -64,10 +64,13 @@ resource "bunnynet_pullzone_hostname" "this" {
   force_ssl   = true
 }
 
+# Edge rules run lowest priority first. Priorities are set explicitly because bunny.net numbers
+# rules in creation order otherwise, which the provider reports as an inconsistent result.
 resource "bunnynet_pullzone_edgerule" "block_bots" {
   pullzone    = bunnynet_pullzone.this.id
   description = "Stop stupid bots"
   enabled     = true
+  priority    = 1
 
   # Static site: requests for PHP, dotenv or WordPress/CGI paths are only ever scanners
   actions = [{
@@ -92,6 +95,7 @@ resource "bunnynet_pullzone_edgerule" "redirect_to_hostname" {
   pullzone    = bunnynet_pullzone.this.id
   description = "Redirect to ${var.hostname}"
   enabled     = true
+  priority    = 2
 
   # Only redirect to the custom domains once they are attached to this zone
   depends_on = [bunnynet_pullzone_hostname.this]
@@ -125,6 +129,7 @@ resource "bunnynet_pullzone_edgerule" "hsts" {
   pullzone    = bunnynet_pullzone.this.id
   description = "HSTS header"
   enabled     = true
+  priority    = 3
 
   depends_on = [bunnynet_pullzone_hostname.this]
 
@@ -163,6 +168,7 @@ resource "bunnynet_pullzone_edgerule" "hsts_preload" {
   pullzone    = bunnynet_pullzone.this.id
   description = "HSTS header with preload"
   enabled     = true
+  priority    = 4
 
   depends_on = [bunnynet_pullzone_hostname.this]
 
@@ -203,6 +209,7 @@ resource "bunnynet_pullzone_edgerule" "txt_content_type" {
   pullzone    = bunnynet_pullzone.this.id
   description = "UTF-8 content type for text files"
   enabled     = true
+  priority    = 5
 
   actions = [{
     type       = "SetResponseHeader"
@@ -231,6 +238,7 @@ resource "bunnynet_pullzone_edgerule" "cache_revalidate" {
   pullzone    = bunnynet_pullzone.this.id
   description = "Browsers revalidate unhashed files"
   enabled     = true
+  priority    = 6
 
   actions = [{
     type       = "SetResponseHeader"
@@ -256,6 +264,7 @@ resource "bunnynet_pullzone_edgerule" "cache_immutable" {
   pullzone    = bunnynet_pullzone.this.id
   description = "Browsers keep hashed assets for a year"
   enabled     = true
+  priority    = 7
 
   actions = [{
     type       = "SetResponseHeader"
