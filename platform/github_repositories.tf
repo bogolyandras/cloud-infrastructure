@@ -147,3 +147,32 @@ resource "github_repository_dependabot_security_updates" "kapu_idp_admin_fe" {
 
   depends_on = [github_repository_vulnerability_alerts.kapu_idp_admin_fe]
 }
+
+resource "github_repository" "bunny_blue_green_deploy" {
+  name        = "bunny-blue-green-deploy"
+  description = "Blue/green deployment of static websites to bunny.net"
+  visibility  = "public"
+
+  has_issues   = true
+  has_projects = false
+  has_wiki     = false
+
+  delete_branch_on_merge = true
+
+  archive_on_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "bunny_blue_green_deploy" {
+  repository = github_repository.bunny_blue_green_deploy.name
+  enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "bunny_blue_green_deploy" {
+  repository = github_repository.bunny_blue_green_deploy.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.bunny_blue_green_deploy]
+}
