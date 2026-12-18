@@ -118,3 +118,32 @@ resource "github_repository_dependabot_security_updates" "terraform_provider_kap
 
   depends_on = [github_repository_vulnerability_alerts.terraform_provider_kapu]
 }
+
+resource "github_repository" "kapu_idp_admin_fe" {
+  name        = "kapu-idp-admin-fe"
+  description = "Admin frontend for the kapu identity provider"
+  visibility  = "public"
+
+  has_issues   = true
+  has_projects = false
+  has_wiki     = false
+
+  delete_branch_on_merge = true
+
+  archive_on_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "kapu_idp_admin_fe" {
+  repository = github_repository.kapu_idp_admin_fe.name
+  enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "kapu_idp_admin_fe" {
+  repository = github_repository.kapu_idp_admin_fe.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.kapu_idp_admin_fe]
+}
