@@ -3,4 +3,7 @@ module "auth_admin_bogolyandras_com" {
 
   name     = "auth-admin-bogolyandras-com"
   hostname = "auth-admin.bogolyandras.com"
+
+  # React app with client-side routing
+  single_page_app = true
 }

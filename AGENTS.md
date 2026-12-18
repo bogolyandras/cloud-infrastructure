@@ -21,6 +21,8 @@ OpenTofu (not Terraform) configuration for AWS, bunny.net and GitHub. See `READM
 
 - Static websites on bunny.net use `modules/bunny_static_website`: blue/green storage zones, a pull zone, hostnames
   with `force_ssl`, and edge rules for redirects, HSTS, bot blocking and browser cache headers.
+- `single_page_app = true` (React, Angular, Vue) makes the storage zones answer paths without a file with `/index.html`
+  and status 200. Set `immutable_paths` to the hashed asset directory (e.g. `*/assets/*` for Vite), not the default.
 - `hostname` is the canonical host; `redirect_from` hosts and the pull zone's b-cdn.net hostname 301 to it.
 - Every custom hostname sends `hsts` (default without `preload`). Only a site serving the registrable domain sets
   `hsts_preload_domain` (e.g. `bogolyandras.com`), and only that host adds `; preload`; the preload list entry then

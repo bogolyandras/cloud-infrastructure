@@ -4,6 +4,10 @@ locals {
 
   all_hostnames  = concat(var.redirect_from, [var.hostname])
   hsts_hostnames = [for h in local.all_hostnames : h if h != var.hsts_preload_domain]
+
+  # A single page app answers every path without a file with index.html and status 200,
+  # so the client-side router can handle deep links
+  not_found_file = var.single_page_app ? "/index.html" : var.custom_404_file_path
 }
 
 # Two storage zones for blue/green deploys: the site's deploy workflow uploads to the one
@@ -13,8 +17,16 @@ resource "bunnynet_storage_zone" "a" {
   region    = var.storage_region
   zone_tier = "Edge"
 
-  custom_404_file_path = var.custom_404_file_path
+  custom_404_file_path = local.not_found_file
+  rewrite_404_to_200   = var.single_page_app
   replication_regions  = var.replication_regions
+
+  lifecycle {
+    precondition {
+      condition     = !var.single_page_app || var.custom_404_file_path == "/404.html"
+      error_message = "custom_404_file_path cannot be combined with single_page_app, which serves /index.html."
+    }
+  }
 }
 
 resource "bunnynet_storage_zone" "b" {
@@ -22,7 +34,8 @@ resource "bunnynet_storage_zone" "b" {
   region    = var.storage_region
   zone_tier = "Edge"
 
-  custom_404_file_path = var.custom_404_file_path
+  custom_404_file_path = local.not_found_file
+  rewrite_404_to_200   = var.single_page_app
   replication_regions  = var.replication_regions
 }
 

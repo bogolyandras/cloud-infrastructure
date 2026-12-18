@@ -44,6 +44,12 @@ variable "custom_404_file_path" {
   default     = "/404.html"
 }
 
+variable "single_page_app" {
+  description = "Serve /index.html with status 200 for every path without a file, so client-side routers (React, Angular, Vue) handle deep links. A missing file then also gets index.html, so keep immutable_paths to hashed directories only"
+  type        = bool
+  default     = false
+}
+
 variable "immutable_paths" {
   description = "URL patterns of content-hashed files that browsers may cache for a year; everything else is revalidated"
   type        = list(string)
