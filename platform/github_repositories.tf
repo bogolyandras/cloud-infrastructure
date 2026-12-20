@@ -205,3 +205,47 @@ resource "github_repository_dependabot_security_updates" "tictactoe_web" {
 
   depends_on = [github_repository_vulnerability_alerts.tictactoe_web]
 }
+
+import {
+  to = github_repository.tictactoe_desktop
+  id = "tictactoe-desktop"
+}
+
+import {
+  to = github_repository_vulnerability_alerts.tictactoe_desktop
+  id = "tictactoe-desktop"
+}
+
+import {
+  to = github_repository_dependabot_security_updates.tictactoe_desktop
+  id = "tictactoe-desktop"
+}
+
+resource "github_repository" "tictactoe_desktop" {
+  name        = "tictactoe-desktop"
+  description = "Tic-tac-toe desktop application"
+  visibility  = "public"
+
+  has_issues   = true
+  has_projects = false
+  has_wiki     = false
+
+  delete_branch_on_merge = true
+
+  archive_on_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "tictactoe_desktop" {
+  repository = github_repository.tictactoe_desktop.name
+  enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "tictactoe_desktop" {
+  repository = github_repository.tictactoe_desktop.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.tictactoe_desktop]
+}
