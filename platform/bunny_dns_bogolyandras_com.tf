@@ -81,3 +81,10 @@ resource "bunnynet_dns_record" "bogolyandras_com_tictactoe" {
   type  = "CNAME"
   value = module.tictactoe_bogolyandras_com.cdn_hostname
 }
+
+# bunny.net checks the DNS when it issues the hostname's certificate, so give the record a moment
+resource "time_sleep" "tictactoe_dns" {
+  create_duration = "5s"
+
+  depends_on = [bunnynet_dns_record.bogolyandras_com_tictactoe]
+}

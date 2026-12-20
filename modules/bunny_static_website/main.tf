@@ -66,6 +66,11 @@ resource "bunnynet_pullzone" "this" {
   }
 }
 
+# Only there to order the hostnames after the DNS records (see var.dns_ready)
+resource "terraform_data" "dns_ready" {
+  input = var.dns_ready
+}
+
 # force_ssl redirects http to https on the same host. HSTS preload requires that step
 # before any redirect to another host, so redirect_from hosts go http -> https -> hostname
 resource "bunnynet_pullzone_hostname" "this" {
@@ -75,6 +80,8 @@ resource "bunnynet_pullzone_hostname" "this" {
   name        = each.value
   tls_enabled = true
   force_ssl   = true
+
+  depends_on = [terraform_data.dns_ready]
 }
 
 # Edge rules run lowest priority first. Priorities are set explicitly because bunny.net numbers

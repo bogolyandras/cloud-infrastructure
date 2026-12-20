@@ -72,3 +72,9 @@ variable "blocked_paths" {
     "*/cgi-bin/*",
   ]
 }
+
+variable "dns_ready" {
+  description = "Any value that is only known once the DNS records for the site's hostnames exist (e.g. the id of a time_sleep after them). Hostnames are attached to the pull zone after it, because bunny.net checks the DNS when it issues the certificate"
+  type        = string
+  default     = null
+}

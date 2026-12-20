@@ -6,4 +6,7 @@ module "tictactoe_bogolyandras_com" {
 
   # Web app with client-side routing
   single_page_app = true
+
+  # Attach the hostname only after the DNS record and a short wait for it to propagate
+  dns_ready = time_sleep.tictactoe_dns.id
 }
