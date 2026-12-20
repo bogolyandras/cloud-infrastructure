@@ -73,3 +73,11 @@ resource "bunnynet_dns_record" "bogolyandras_com_auth_admin" {
   type  = "CNAME"
   value = module.auth_admin_bogolyandras_com.cdn_hostname
 }
+
+resource "bunnynet_dns_record" "bogolyandras_com_tictactoe" {
+  zone = bunnynet_dns_zone.bogolyandras_com.id
+
+  name  = "tictactoe"
+  type  = "CNAME"
+  value = module.tictactoe_bogolyandras_com.cdn_hostname
+}
