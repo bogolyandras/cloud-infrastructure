@@ -176,3 +176,32 @@ resource "github_repository_dependabot_security_updates" "bunny_blue_green_deplo
 
   depends_on = [github_repository_vulnerability_alerts.bunny_blue_green_deploy]
 }
+
+resource "github_repository" "tictactoe_web" {
+  name        = "tictactoe-web"
+  description = "Tic-tac-toe web application"
+  visibility  = "public"
+
+  has_issues   = true
+  has_projects = false
+  has_wiki     = false
+
+  delete_branch_on_merge = true
+
+  archive_on_destroy = true
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "github_repository_vulnerability_alerts" "tictactoe_web" {
+  repository = github_repository.tictactoe_web.name
+  enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "tictactoe_web" {
+  repository = github_repository.tictactoe_web.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.tictactoe_web]
+}
