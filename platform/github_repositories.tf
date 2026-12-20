@@ -206,21 +206,6 @@ resource "github_repository_dependabot_security_updates" "tictactoe_web" {
   depends_on = [github_repository_vulnerability_alerts.tictactoe_web]
 }
 
-import {
-  to = github_repository.tictactoe_desktop
-  id = "tictactoe-desktop"
-}
-
-import {
-  to = github_repository_vulnerability_alerts.tictactoe_desktop
-  id = "tictactoe-desktop"
-}
-
-import {
-  to = github_repository_dependabot_security_updates.tictactoe_desktop
-  id = "tictactoe-desktop"
-}
-
 resource "github_repository" "tictactoe_desktop" {
   name        = "tictactoe-desktop"
   description = "Tic-tac-toe desktop application"
