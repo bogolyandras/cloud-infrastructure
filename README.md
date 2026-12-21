@@ -1,6 +1,6 @@
-# tf-bucket-starter
+# Cloud infrastructure
 
-OpenTofu configuration for my personal infrastructure on AWS, bunny.net and GitHub.
+Terraform/OpenTofu configuration for my personal infrastructure that spans across AWS, bunny.net and GitHub.
 
 | Folder | What it manages |
 |---|---|
@@ -14,6 +14,10 @@ Secrets live outside the repo in a SOPS file encrypted with age (`~/.secrets/inf
 
 ```powershell
 sops exec-env "$HOME\.secrets\infra.enc.env" "tofu plan"
+```
+
+```sh
+sops exec-env "$HOME/.secrets/infra.enc.env" "tofu plan"
 ```
 
 The file provides `TF_VAR_bunnynet_api_key` (also passed to the website's deploy workflow), `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `GITHUB_TOKEN` and `TF_ENCRYPTION`.
